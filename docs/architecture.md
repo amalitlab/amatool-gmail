@@ -133,7 +133,7 @@ Komodo build → GHCR → `komodo_default`, Doppler-injected secrets (image bake
 the Doppler CLI; Komodo sets only `DOPPLER_TOKEN`), internal-only at
 `http://hadrontool-gmail:8080`, plus one public Traefik route for
 `/webhooks/gmail`. Remember `--add-host=host.docker.internal:host-gateway`
-on Linux deployments (see `hadronmemory.com::dev::ops:alpha:*`).
+on Linux deployments (see `hrn:node:hadronmemory.com:dev:ops:alpha:*`).
 hadron-server's Doppler config gains `GMAIL_TOOL_URL` + `GMAIL_TOOL_TOKEN` +
 `GMAIL_CLIENT_ID`; this tool's config holds `GOOGLE_CLIENT_ID` /
 `GOOGLE_CLIENT_SECRET` (the mailbox project's client), `DATABASE_URL` (own

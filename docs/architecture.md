@@ -4,10 +4,10 @@ Status: **implemented (v1)**, pre-deploy. This tool is the third application
 of the capability-tool pattern (after amatool-pdf and
 amatool-ms-exchange) and the second email provider tool. The decisions it
 inherits were recorded on
-[amalit-server#396](https://github.com/hadron-memory/hadron-server/issues/396)
+[amalit-server#396](https://github.com/amalitlab/hadron-server/issues/396)
 (one tool per provider, HTTP-callback events, tool-owned tokens, owner-only
 authorization in core); its build plan is
-[amalit-server#580](https://github.com/hadron-memory/hadron-server/issues/580).
+[amalit-server#580](https://github.com/amalitlab/hadron-server/issues/580).
 
 ## Where this sits
 

@@ -8,14 +8,14 @@ front door (identity, authorization, the email contract) and calls this
 service with already-authorized requests.
 
 One tool per provider: this tool is Gmail only — the sibling of
-[amatool-ms-exchange](https://github.com/hadron-memory/hadrontool-ms-exchange),
+[amatool-ms-exchange](https://github.com/amalitlab/amatool-ms-exchange),
 implementing the same operations contract byte-for-byte. Provider-neutrality
 lives at the core boundary — amalit-server's email surface dispatches by
 `connection.provider`.
 
 See [docs/architecture.md](docs/architecture.md) for the boundary, the two
 planes, and where Gmail genuinely differs from Exchange. Build tracking:
-[amalit-server#580](https://github.com/hadron-memory/hadron-server/issues/580).
+[amalit-server#580](https://github.com/amalitlab/hadron-server/issues/580).
 
 > ⚠️ **Google OAuth verification status matters.** `gmail.modify` and
 > `gmail.send` are *restricted* scopes. While the GCP project's OAuth consent

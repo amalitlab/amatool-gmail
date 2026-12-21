@@ -131,7 +131,7 @@ See [prisma/schema.prisma](../prisma/schema.prisma).
 
 Komodo build → GHCR → `komodo_default`, Doppler-injected secrets (image bakes
 the Doppler CLI; Komodo sets only `DOPPLER_TOKEN`), internal-only at
-`http://hadrontool-gmail:8080`, plus one public Traefik route for
+`http://amatool-gmail:8080`, plus one public Traefik route for
 `/webhooks/gmail`. Remember `--add-host=host.docker.internal:host-gateway`
 on Linux deployments (see `hrn:node:hadronmemory.com:dev:ops:alpha:*`).
 amalit-server's Doppler config gains `GMAIL_TOOL_URL` + `GMAIL_TOOL_TOKEN` +

@@ -83,7 +83,7 @@ Gmail-specific mappings behind the neutral surface:
   original thread.
 
 ```bash
-curl -sS -X POST http://hadrontool-gmail:8080/ops/list-messages \
+curl -sS -X POST http://amatool-gmail:8080/ops/list-messages \
   -H 'content-type: application/json' \
   -H "authorization: Bearer $GMAIL_TOOL_TOKEN" \
   -d '{"connectionId":"…","folder":"inbox","top":10,"unreadOnly":true}'

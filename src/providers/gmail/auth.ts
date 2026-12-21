@@ -1,9 +1,9 @@
 /**
  * Google OAuth 2.0 Authorization Code flow (delegated Gmail scopes).
  *
- * Hadron owns ONE Google OAuth client for mailbox connections (its own GCP
- * project, SEPARATE from the login client — see hadron-server#580/#583);
- * this tool holds its client secret — hadron-server only builds the
+ * Amalit owns ONE Google OAuth client for mailbox connections (its own GCP
+ * project, SEPARATE from the login client — see amalit-server#580/#583);
+ * this tool holds its client secret — amalit-server only builds the
  * user-facing authorize URL (client id is public). The authorize URL MUST
  * carry `access_type=offline&prompt=consent` or Google returns no refresh
  * token; the connections route surfaces that as a typed error.
@@ -23,7 +23,7 @@ function credentials(): { clientId: string; clientSecret: string } {
   return { clientId: config.googleClientId, clientSecret: config.googleClientSecret };
 }
 
-/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (hadron-server's callback). */
+/** Exchange the authorization code for tokens. The redirectUri must equal the one used on the authorize URL (amalit-server's callback). */
 export async function exchangeGoogleCode(code: string, redirectUri: string): Promise<TokenResponse> {
   const { clientId, clientSecret } = credentials();
   const body = new URLSearchParams({

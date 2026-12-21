@@ -1,6 +1,6 @@
 /**
- * Event plane, tool → core (same seam as hadrontool-ms-exchange): normalized
- * email events are POSTed to hadron-server's internal ingress over HTTP now,
+ * Event plane, tool → core (same seam as amatool-ms-exchange): normalized
+ * email events are POSTed to amalit-server's internal ingress over HTTP now,
  * designed so the transport can wrap behind a NATS subject later without
  * touching callers. CORE_EVENTS_URL is REQUIRED in production (config.ts fails
  * loud at boot); only in development does an unset URL degrade to log+drop so

@@ -1,7 +1,7 @@
 /**
  * Environment configuration, validated once at import time.
  *
- * Posture (mirrors hadrontool-ms-exchange): fail LOUD at boot in production
+ * Posture (mirrors amatool-ms-exchange): fail LOUD at boot in production
  * for anything the service cannot safely run without; degrade gracefully in
  * development. Google OAuth credentials are the one deliberate exception —
  * without them the HTTP surface still boots and every provider-touching call
@@ -64,7 +64,7 @@ export const config = {
   pubsubVerificationToken: required('PUBSUB_VERIFICATION_TOKEN'),
 
   /**
-   * hadron-server's internal event ingress. Required in production: this is
+   * amalit-server's internal event ingress. Required in production: this is
    * the whole point of the event plane, and an unset URL makes the forwarder
    * log+drop every event as "success", which advances the history cursor and
    * loses mail events UNRECOVERABLY (see events/forwarder.ts). In development

@@ -1,15 +1,15 @@
-# Agent dev guide — hadrontool-gmail
+# Agent dev guide — amatool-gmail
 
-**hadrontool-gmail** is an independently-deployed **Gmail email tool** for the Hadron
+**amatool-gmail** is an independently-deployed **Gmail email tool** for the Amalit
 platform: it owns the Google provider relationship — OAuth refresh tokens, mail
 operations, Pub/Sub watch notifications — behind a **provider-neutral, agent-agnostic**
-HTTP surface. Core (hadron-server) keeps the contract, identity, and authorization; this
+HTTP surface. Core (amalit-server) keeps the contract, identity, and authorization; this
 tool does the provider transformation. **One tool per provider**: this is the Gmail
-sibling of `hadrontool-ms-exchange`; provider-neutrality lives at the core boundary
+sibling of `amatool-ms-exchange`; provider-neutrality lives at the core boundary
 (dispatch by `connection.provider`), not inside a multi-provider tool.
 
 **Status: implemented (v1), pre-deploy.** Design: [docs/architecture.md](docs/architecture.md).
-Build tracking + decisions: hadron-server#580.
+Build tracking + decisions: amalit-server#580.
 
 ## Commands
 
@@ -18,13 +18,13 @@ npm run dev          # tsx watch (port 8080)
 npm test             # vitest — real HTTP + Postgres over a FAKE Gmail provider
 npm run typecheck
 npm run db:push      # sync the tool's own DB (dev)
-npm run db:test-setup # one-time: schema into hadrontool_gmail_test
+npm run db:test-setup # one-time: schema into amatool_gmail_test
 ```
 
-Local DBs: `hadrontool_gmail` (dev, via `.env`), `hadrontool_gmail_test`
+Local DBs: `amatool_gmail` (dev, via `.env`), `amatool_gmail_test`
 (pinned by vitest.config.ts — tests never touch dev data).
 
-**Prisma 7** (engine-less; differs from hadron-server's Prisma 6): the CLI
+**Prisma 7** (engine-less; differs from amalit-server's Prisma 6): the CLI
 connection URL lives in `prisma.config.ts` (NOT in the schema datasource
 block); the runtime client connects through `@prisma/adapter-pg` (src/db.ts);
 the generated client is TypeScript under `src/generated/prisma/` (gitignored —
@@ -35,7 +35,7 @@ auto-generates.
 
 - `src/ops/` — the provider-neutral operation registry (spec 002 names + typed errors);
   `POST /ops/<operation>`, idempotency for mutating ops. Byte-for-byte the
-  hadrontool-ms-exchange contract.
+  amatool-ms-exchange contract.
 - `src/providers/gmail/` — the ONLY Google-specific layer (`GmailProvider` interface in
   `types.ts`; REST impl in `client.ts`; OAuth in `auth.ts`; the MIME builder/parser in
   `mime.ts` — Gmail traffics in raw RFC 2822, so reply semantics live there as pure
@@ -55,7 +55,7 @@ auto-generates.
   watch life), history sweep (recovers deltas whose processing failed after the push was
   acked — Pub/Sub is acked before processing), ledger pruning.
 
-## Use of Hadron
+## Use of Amalit
 
 This tool has no memory of its own yet — work against the shared ones:
 
@@ -63,7 +63,7 @@ This tool has no memory of its own yet — work against the shared ones:
 - `hrn:mem:hadronmemory.com:specs` — product specs (loc-as-citation)
 - `hrn:mem:hadronmemory.com:hadron-server` — the platform core this tool integrates with
 
-(1) **Query Hadron before reading code/design.** Run `hadron_find_nodes` first, then
+(1) **Query Amalit before reading code/design.** Run `hadron_find_nodes` first, then
 `hadron_get_node` on promising hits; cite node `loc` values.
 
 (2) Read `hadron_get_node hrn:node:hadronmemory.com:dev:instructions` once per session, and
@@ -71,7 +71,7 @@ This tool has no memory of its own yet — work against the shared ones:
 
 (3) Capture a non-obvious finding the moment it emerges (`hadron_create_node` / `hadron_update_node`).
 
-(4) The **Hadron CLI is a superset of the MCP tools.**
+(4) The **Amalit CLI is a superset of the MCP tools.**
 
 **Contract & design sources**:
 - Spec 002 — *Generic Email Tool* (spec-kits): operation names, typed error codes.

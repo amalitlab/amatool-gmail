@@ -52,7 +52,7 @@ export function createApp(
 
   app.get('/info', requireToolToken, (_req, res) => {
     res.json({
-      name: 'hadrontool-gmail',
+      name: 'amatool-gmail',
       version: VERSION,
       provider: 'gmail',
       operations: Object.keys(OPERATIONS),

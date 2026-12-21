@@ -1,14 +1,14 @@
 /**
  * Connection lifecycle — internal plane (bearer-gated).
  *
- * OAuth handoff (#396 / #580): hadron-server owns the user-facing flow and
+ * OAuth handoff (#396 / #580): amalit-server owns the user-facing flow and
  * the callback URL; this tool owns the client secret and the tokens. Core's
  * callback forwards the authorization code here; the tool exchanges it,
  * derives the mailbox identity (ID-token claims first, OpenID userinfo
  * fallback), stores the encrypted refresh token, and returns the identity.
  * Core stores only that identity.
  *
- * Unlike hadrontool-ms-exchange there is NO raw-token import path — that was
+ * Unlike amatool-ms-exchange there is NO raw-token import path — that was
  * the one-time core→tool migration for legacy Microsoft tokens; Gmail is
  * greenfield, so the smaller surface wins.
  */
@@ -103,7 +103,7 @@ export function connectionsRouter(db: Db, provider: GmailProvider): Router {
         displayName: connection.displayName,
         status: connection.status,
         lastError: connection.lastError,
-        // Presented in the same shape as hadrontool-ms-exchange: one entry
+        // Presented in the same shape as amatool-ms-exchange: one entry
         // per subscribed folder, expiry from the mailbox-level watch.
         subscriptions: connection.subscribedFolders.map((f) => ({
           folder: f.folder,

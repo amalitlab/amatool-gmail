@@ -1,9 +1,9 @@
-// hadrontool-gmail — the tool's OWN small database.
+// amatool-gmail — the tool's OWN small database.
 //
-// Boundary (hadron-server#396 / #580): this tool owns everything
+// Boundary (amalit-server#396 / #580): this tool owns everything
 // provider-specific — encrypted Google refresh tokens, Gmail watch state and
 // the per-connection history cursor, notification dedupe, idempotency
-// records. hadron-server keeps only the connection identity record and runs
+// records. amalit-server keeps only the connection identity record and runs
 // authorization BEFORE it ever calls this service; there are zero Gmail
 // columns in core.
 
@@ -21,7 +21,7 @@ enum ConnectionStatus {
   ERROR
 }
 
-/// One connected Gmail mailbox. The `id` is returned to hadron-server at
+/// One connected Gmail mailbox. The `id` is returned to amalit-server at
 /// creation time and is the `connectionId` every operation call carries.
 model Connection {
   id              String           @id @default(cuid())

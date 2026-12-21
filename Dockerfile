@@ -1,15 +1,15 @@
-# hadrontool-gmail — Gmail email tool.
+# amatool-gmail — Gmail email tool.
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network. The operations plane is INTERNAL-ONLY —
-# hadron-server reaches it by container name at http://hadrontool-gmail:8080.
+# amalit-server reaches it by container name at http://hadrontool-gmail:8080.
 # ONE route needs public ingress: a Traefik router + Cloudflare DNS must
 # expose /webhooks/gmail so the Cloud Pub/Sub push subscription can deliver
 # Gmail watch notifications. Route ONLY that path publicly, and configure the
 # push endpoint URL with ?token=<PUBSUB_VERIFICATION_TOKEN>.
 #
 # Secrets are injected at runtime by Doppler (`doppler run --`), matching the
-# other Hadron services — Komodo sets only DOPPLER_TOKEN.
+# other Amalit services — Komodo sets only DOPPLER_TOKEN.
 FROM node:22-slim
 
 WORKDIR /app

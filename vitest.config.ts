@@ -5,9 +5,9 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
     // Tests always run against the dedicated test DB, regardless of .env —
-    // same posture as hadrontool-ms-exchange / hadron-server.
+    // same posture as amatool-ms-exchange / amalit-server.
     env: {
-      DATABASE_URL: 'postgresql://holger@localhost:5432/hadrontool_gmail_test',
+      DATABASE_URL: 'postgresql://holger@localhost:5432/amatool_gmail_test',
       NODE_ENV: 'test',
       TOKEN_ENCRYPTION_KEY: '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff',
       PUBSUB_VERIFICATION_TOKEN: 'test-pubsub-token',

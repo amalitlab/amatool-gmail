@@ -1,7 +1,7 @@
 /**
  * The ONE registry of neutral-folder ↔ Gmail-label semantics. The neutral
  * folder names (`inbox`, `sentitems`, …) are the wire contract shared with
- * hadrontool-ms-exchange; Gmail label ids never cross the ops boundary
+ * amatool-ms-exchange; Gmail label ids never cross the ops boundary
  * except as opaque folder ids the caller got from list-folders.
  */
 

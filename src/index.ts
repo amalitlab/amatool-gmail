@@ -13,7 +13,7 @@ import { gmailProvider } from './providers/gmail/client.js';
 const app = createApp(db, gmailProvider, forwardEventToCore);
 
 app.listen(config.port, () => {
-  logInfo(`hadrontool-gmail listening on :${config.port}`);
+  logInfo(`amatool-gmail listening on :${config.port}`);
   if (!config.googleClientId || !config.googleClientSecret) {
     logInfo('GOOGLE_CLIENT_ID/SECRET not set — provider calls will return provider_not_configured');
   }

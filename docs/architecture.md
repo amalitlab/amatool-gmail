@@ -1,23 +1,23 @@
-# hadrontool-gmail — architecture
+# amatool-gmail — architecture
 
 Status: **implemented (v1)**, pre-deploy. This tool is the third application
-of the capability-tool pattern (after hadrontool-pdf and
-hadrontool-ms-exchange) and the second email provider tool. The decisions it
+of the capability-tool pattern (after amatool-pdf and
+amatool-ms-exchange) and the second email provider tool. The decisions it
 inherits were recorded on
-[hadron-server#396](https://github.com/hadron-memory/hadron-server/issues/396)
+[amalit-server#396](https://github.com/amalitlab/hadron-server/issues/396)
 (one tool per provider, HTTP-callback events, tool-owned tokens, owner-only
 authorization in core); its build plan is
-[hadron-server#580](https://github.com/hadron-memory/hadron-server/issues/580).
+[amalit-server#580](https://github.com/amalitlab/hadron-server/issues/580).
 
 ## Where this sits
 
-`hadrontool-ms-exchange` is the template: same module shapes, same spec 002
+`amatool-ms-exchange` is the template: same module shapes, same spec 002
 operations contract (byte-for-byte), same typed error catalog, same
 Komodo/Doppler/GHCR deployment, same two-plane design. Read its
 `docs/architecture.md` for the pattern rationale; this document focuses on
 what Gmail changes.
 
-hadron-server needs almost nothing: a `PROVIDER_TOOLS['gmail']` entry in
+amalit-server needs almost nothing: a `PROVIDER_TOOLS['gmail']` entry in
 `emailClient.ts`, an `/auth/gmail` connect-flow trio, and
 `provider: 'gmail'` connection rows — every existing email GraphQL/MCP
 operation then works for Gmail mailboxes (spec 002 US4 preserved at the core
@@ -85,8 +85,8 @@ Gmail has no per-message webhooks. Instead:
    handled. A cursor that aged out (Gmail 404s stale `startHistoryId`s) is
    re-baselined to the current profile historyId, loudly.
 5. **Forward**: normalized `EmailEvent`s POST to `CORE_EVENTS_URL`
-   (hadron-server's `/internal/email-events`) — the same shape
-   hadrontool-ms-exchange sends; core's ingress needs zero changes.
+   (amalit-server's `/internal/email-events`) — the same shape
+   amatool-ms-exchange sends; core's ingress needs zero changes.
 
 Watches expire after ~7 days; the renewal worker (6h cycle, 24h lookahead)
 re-watches — Gmail supersedes the old watch server-side, and the re-watch
@@ -95,7 +95,7 @@ the watch baseline). Connections in `ERROR` are skipped.
 
 ## OAuth handoff (who holds what)
 
-Same split as ms-exchange: hadron-server builds the authorize URL
+Same split as ms-exchange: amalit-server builds the authorize URL
 (`GMAIL_CLIENT_ID` is public there) and owns the callback; this tool holds
 the **client secret**, exchanges `{code, redirectUri}` at
 `POST /connections`, derives the mailbox identity (ID-token claims first,
@@ -108,7 +108,7 @@ Gmail specifics:
   Google returns no refresh token (typed `validation_error` names the cause).
 - Scopes: `gmail.modify`, `gmail.send`, `openid`, `email` — **restricted**
   scopes. The GCP project is SEPARATE from the Google-login project
-  (hadron-server#583): login must never enter restricted-scope verification,
+  (amalit-server#583): login must never enter restricted-scope verification,
   and the tool-owns-its-secret boundary forbids sharing one client between
   core (login exchange) and this tool (mailbox exchange).
 - Core's connect routes are `/auth/gmail` + `/auth/gmail/callback` —
@@ -134,7 +134,7 @@ the Doppler CLI; Komodo sets only `DOPPLER_TOKEN`), internal-only at
 `http://hadrontool-gmail:8080`, plus one public Traefik route for
 `/webhooks/gmail`. Remember `--add-host=host.docker.internal:host-gateway`
 on Linux deployments (see `hrn:node:hadronmemory.com:dev:ops:alpha:*`).
-hadron-server's Doppler config gains `GMAIL_TOOL_URL` + `GMAIL_TOOL_TOKEN` +
+amalit-server's Doppler config gains `GMAIL_TOOL_URL` + `GMAIL_TOOL_TOKEN` +
 `GMAIL_CLIENT_ID`; this tool's config holds `GOOGLE_CLIENT_ID` /
 `GOOGLE_CLIENT_SECRET` (the mailbox project's client), `DATABASE_URL` (own
 database), `TOKEN_ENCRYPTION_KEY`, `PUBSUB_TOPIC`,

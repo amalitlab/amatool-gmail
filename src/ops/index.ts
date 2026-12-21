@@ -3,7 +3,7 @@
  *
  * Operation names, input shapes, and error codes follow
  * spec-kits/specs/002-generic-email-tool/contracts/ and are byte-for-byte
- * the hadrontool-ms-exchange contract. hadron-server's emailClient calls
+ * the amatool-ms-exchange contract. amalit-server's emailClient calls
  * POST /ops/<name>; nothing Gmail-specific leaks out of this layer (labels
  * are normalized to folders; even the flag vocabulary is neutral — Gmail has
  * no 'complete' state, so that value gets a typed validation_error, which is
